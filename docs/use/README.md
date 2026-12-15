@@ -4,9 +4,9 @@
   what to click or type and what happens. Replace each {{...}}, one row per document in reading order.
 -->
 
-# Using My Headset
+# Using PICO Neo 3
 
-For owners of My Headset: how to install the system, use the headset day to day and get back to the stock system.
+For owners of PICO Neo 3: how to install the system, use the headset day to day and get back to the stock system.
 
 | Document | Contents |
 | --- | --- |

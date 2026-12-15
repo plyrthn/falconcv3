@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Unlicense
-"""My Headset's host tooling: HEADSET, its commands, the window's steps and its doctor checks.
+"""PICO Neo 3's host tooling: HEADSET, its commands, the window's steps and its doctor checks.
 
 overpressure loads HEADSET from here (docs/develop/adding-a-headset.md in overpressure). The template's one command,
 dev status (development/devloop.py), shows how a command and a window step reach the headset; the headset's own
@@ -20,13 +20,13 @@ if TYPE_CHECKING:
     from overpressure.api.v2.doctor import Check, Host
 
 
-class MyHeadset(Headset):
-    """My Headset: what overpressure's command line and window know of it."""
+class Falconcv3(Headset):
+    """PICO Neo 3: what overpressure's command line and window know of it."""
 
-    info = Info("myheadset", "My Headset", "My SoC", "the approach in one line, for Advanced mode's header")
+    info = Info("falconcv3", "PICO Neo 3", "SM8250", "the approach in one line, for Advanced mode's header")
 
     def commands(self) -> dict[str, Command]:
-        """Return the command line: overpressure --device myheadset dev status."""
+        """Return the command line: overpressure --device falconcv3 dev status."""
         return {"dev": Command("development.devloop", "the development commands: dev status")}
 
     def steps(self) -> Sequence[Step]:
@@ -43,4 +43,4 @@ class MyHeadset(Headset):
         return probes()
 
 
-HEADSET = MyHeadset()
+HEADSET = Falconcv3()

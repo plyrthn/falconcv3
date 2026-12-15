@@ -5,7 +5,7 @@
 
 # Developing
 
-For contributors to My Headset's module: how its work is built, tested and released. The commands and the
+For contributors to PICO Neo 3's module: how its work is built, tested and released. The commands and the
 hard rules are in [releasing.md](releasing.md) and [hardware.md](hardware.md).
 
 | Document | Contents |

@@ -1,2 +1,2 @@
 # SPDX-License-Identifier: Unlicense
-"""Host tests of My Headset's development commands."""
+"""Host tests of PICO Neo 3's development commands."""
