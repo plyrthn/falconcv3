@@ -1,0 +1,7 @@
+{
+ "build": {
+  "dtb": "sm8250-pico-neo3-falconcv3",
+  "fragment": "falconcv3.config",
+  "host": "falconcv3"
+ }
+}
