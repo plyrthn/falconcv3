@@ -5,7 +5,7 @@
 
 # Reference
 
-Facts about My Headset to look up: command lines, settings, file formats and tables.
+Facts about PICO Neo 3 to look up: command lines, settings, file formats and tables.
 
 | Document | Contents |
 | --- | --- |

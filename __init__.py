@@ -1,2 +1,2 @@
 # SPDX-License-Identifier: Unlicense
-"""My Headset (codename myheadset)."""
+"""PICO Neo 3 (codename falconcv3)."""

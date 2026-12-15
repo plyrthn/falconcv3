@@ -1,6 +1,6 @@
 {
- "codename": "myheadset",
- "name": "My Headset",
+ "codename": "falconcv3",
+ "name": "PICO Neo 3",
  "version": "2026.11.0.dev0",
  "api": "2.0",
  "flavours": ["steamos"],

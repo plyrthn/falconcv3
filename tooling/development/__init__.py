@@ -1,2 +1,2 @@
 # SPDX-License-Identifier: Unlicense
-"""My Headset's development commands, on overpressure's executor."""
+"""PICO Neo 3's development commands, on overpressure's executor."""
