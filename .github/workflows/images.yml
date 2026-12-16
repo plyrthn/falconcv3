@@ -1,0 +1,70 @@
+# Boot images for the PICO Neo 3 bring-up: the kernel built with overpressure's builder, packed with a small
+# Alpine ramdisk that gives SSH over the USB ethernet gadget. Every push builds them; the newest are kept on the
+# bringup-latest release. Flash the boot image to the boot partition (nothing else is touched).
+name: Images
+on:
+  push:
+    branches: [main, init]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: images-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BUILDER: ghcr.io/overpressure/builder:2026.11.16@sha256:28a94d24c806a861406a7b462f3da5e19df1b120cf5964ed641340855911712d
+  KERNEL_REPO: plyrthn/linux
+  KERNEL_REF: falconcv3/7.2
+
+jobs:
+  boot-image:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: falconcv3
+      - uses: actions/checkout@v4
+        with:
+          repository: overpressure/overpressure
+          path: overpressure
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.KERNEL_REPO }}
+          ref: ${{ env.KERNEL_REF }}
+          path: linux
+          fetch-depth: 1
+      - name: Kernel
+        run: |
+          mkdir out
+          docker run --rm --privileged -v "$PWD:/work" -w /work \
+            -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0='*' \
+            -e OVERPRESSURE_IMAGE=builder "$BUILDER" \
+            bash overpressure/build/build-kernel.sh /work/falconcv3 /work/linux /var/tmp/kwork /work/out
+          ls -l out
+      - name: Ramdisk
+        run: sudo falconcv3/bringup/mkramdisk.sh "$PWD/out/ramdisk.cpio.gz"
+      - name: Boot image
+        run: |
+          gzip -dc out/Image.gz > out/Image
+          python3 falconcv3/bringup/mkboot.py out/Image out/sm8250-pico-neo3-falconcv3.dtb \
+            out/ramdisk.cpio.gz out/boot-falconcv3.img
+          rm out/Image
+          (cd out && sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: falconcv3-boot
+          path: out/
+      - name: Keep the newest on a release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd falconcv3
+          gh release view bringup-latest >/dev/null 2>&1 || gh release create bringup-latest \
+            --prerelease --title "Bring-up images" --notes "Newest boot image from this repository's Images workflow."
+          gh release upload bringup-latest ../out/boot-falconcv3.img ../out/SHA256SUMS --clobber
