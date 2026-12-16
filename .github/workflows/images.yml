@@ -41,12 +41,10 @@ jobs:
       - name: Kernel
         run: |
           mkdir out
-          ls overpressure | tr '\n' ' '; ls overpressure/build | head -3
-          docker run --rm -v "$PWD:/work" "$BUILDER" bash -c 'ls /work; ls /work/overpressure | head -50 | tr "\n" " "'
           docker run --rm --privileged -v "$PWD:/work" -w /work \
             -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0='*' \
             -e OVERPRESSURE_IMAGE=builder "$BUILDER" \
-            bash /work/overpressure/build/build-kernel.sh /work/falconcv3 /work/linux /var/tmp/kwork /work/out
+            bash /work/overpressure/overpressure/build/build-kernel.sh /work/falconcv3 /work/linux /var/tmp/kwork /work/out
           ls -l out
       - name: Ramdisk
         run: sudo falconcv3/bringup/mkramdisk.sh "$PWD/out/ramdisk.cpio.gz"
