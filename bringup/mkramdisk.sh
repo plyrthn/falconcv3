@@ -1,5 +1,5 @@
 #!/bin/bash
-# Bring-up ramdisk: Alpine minirootfs plus dropbear, SSH over the USB ethernet gadget. Run as root on Linux.
+# Bring-up ramdisk: Alpine minirootfs plus dropbear and kexec-tools, SSH over the USB ethernet gadget. Run as root on Linux.
 #   bringup/mkramdisk.sh OUT.cpio.gz
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
@@ -16,7 +16,7 @@ curl -fsSL -o apk.tgz "$mirror/main/x86_64/$apk_tools"
 mkdir apk && tar -xzf apk.tgz -C apk 2>/dev/null
 mkdir root && tar -xzf "alpine-minirootfs-$ver-aarch64.tar.gz" -C root
 apk/sbin/apk.static --root root --arch aarch64 --no-scripts --no-cache --allow-untrusted \
-  -X "$mirror/main" -X "$mirror/community" add dropbear
+  -X "$mirror/main" -X "$mirror/community" add dropbear kexec-tools
 install -d -m 700 root/root/.ssh
 install -m 600 "$here/authorized_keys" root/root/.ssh/authorized_keys
 install -m 755 "$here/init" root/init
