@@ -5,6 +5,7 @@ name: Images
 on:
   push:
     branches: [main, init]
+    paths: [bringup/**, kernel.json, .github/workflows/images.yml]
   workflow_dispatch:
 
 permissions:
@@ -47,7 +48,7 @@ jobs:
             bash /work/overpressure/overpressure/build/build-kernel.sh /work/falconcv3 /work/linux /var/tmp/kwork /work/out
           ls -l out
       - name: Ramdisk
-        run: sudo falconcv3/bringup/mkramdisk.sh "$PWD/out/ramdisk.cpio.gz"
+        run: sudo bash falconcv3/bringup/mkramdisk.sh "$PWD/out/ramdisk.cpio.gz"
       - name: Boot image
         run: |
           gzip -dc out/Image.gz > out/Image
