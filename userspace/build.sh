@@ -11,4 +11,8 @@ HEADSET_ELF_OPTIONAL=""
 
 headset_snapshot() { :; }
 headset_files() { :; }
-headset_system() { :; }
+# the system has to fit super: no headers, docs or foreign locales
+headset_system() {
+	rm -rf "$T"/usr/include "$T"/usr/share/{man,doc,info,gir-1.0}
+	find "$T"/usr/share/locale -mindepth 1 -maxdepth 1 ! -name "en*" ! -name locale.alias -exec rm -rf {} +
+}
