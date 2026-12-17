@@ -10,7 +10,8 @@ HEADSET_MASKS=()
 HEADSET_ELF_OPTIONAL=""
 
 headset_snapshot() { :; }
-headset_files() { :; }
+# the values file the installed system's preinit reads
+headset_files() { install -D -o 0 -g 0 -m 0644 "$source_dir/initramfs/etc/overpressure/headset" "$T/etc/overpressure/headset"; }
 # the system has to fit super: no headers, docs or foreign locales
 headset_system() {
 	rm -rf "$T"/usr/include "$T"/usr/share/{man,doc,info,gir-1.0}
