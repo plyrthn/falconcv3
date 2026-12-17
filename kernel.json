@@ -1,4 +1,5 @@
 {
+ "tag": "7.2.0-falconcv3",
  "build": {
   "dtb": "sm8250-pico-neo3-falconcv3",
   "fragment": "falconcv3.config",
